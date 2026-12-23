@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Mental Health Predictor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+
+</head>
+<body>
+  <header>
+    <h1>How is student life treating your mind?</h1>
+    <p>Describe a typical day and get your predicted mental health score.</p>
+  </header>
+
+  <main>
+    <form id="form">
+      <fieldset>
+        <legend>About you</legend>
+        <label>Age <input type="number" name="age" min="10" max="100" value="20" required></label>
+        <label>Gender <select name="gender" data-options="Male,Female" required></select></label>
+        <label>Country <select name="country" data-options="India,USA,Canada,Australia,UK,Germany,Mexico,Turkey,France,Other" required></select></label>
+        <label>Academic level <select name="academic_level" data-options="High School,Undergraduate,Graduate" required></select></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your screen habits</legend>
+        <label>Most used platform <select name="most_used_platform" data-options="Instagram,YouTube,WhatsApp,Snapchat,Facebook,Twitter,TikTok,LinkedIn,LINE,KakaoTalk,VKontakte,WeChat" required></select></label>
+        <label>Purpose of use <select name="purpose_of_use" data-options="Entertainment,Education,Networking,News" required></select></label>
+        <label>Daily phone unlocks <input type="number" name="daily_unlocks" min="0" step="1" value="60" required></label>
+        <label><span>Daily usage <output></output></span><input type="range" name="avg_daily_usage_hours" min="0" max="24" step="0.5" value="4"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your daily routine</legend>
+        <label><span>Study <output></output></span><input type="range" name="study_hours" min="0" max="24" step="0.5" value="4"></label>
+        <label><span>Physical activity <output></output></span><input type="range" name="physical_activity_hours" min="0" max="24" step="0.5" value="1"></label>
+        <label><span>Sleep per night <output></output></span><input type="range" name="sleep_hours_per_night" min="0" max="24" step="0.5" value="7"></label>
+        <label>Stress level <select name="stress_level" data-options="Low,Medium,High,Very High" required></select></label>
+      </fieldset>
+
+      <button type="submit" id="btn">Predict my score</button>
+    </form>
+
+    <aside id="card" aria-live="polite">
+      <div class="ring" id="ring">
+        <div><strong id="score">–</strong><span>out of 10</span></div>
+      </div>
+      <h2 id="title">Your result appears here</h2>
+      <p id="message">Fill in the form and press “Predict my score”.</p>
+      <small>This is a student ML project estimate, not a medical diagnosis.</small>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
